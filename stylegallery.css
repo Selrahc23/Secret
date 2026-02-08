@@ -1,0 +1,214 @@
+@import url("https://fonts.googleapis.com/css2?family=Jost:wght@400;700&display=swap");
+
+* {
+  margin: 0px;
+  padding: 0px;
+  box-sizing: border-box;
+  font-family: "Jost", sans-serif;
+}
+
+/* Fixed: Remove the dot and use the same gradient as your first page */
+body {
+  /* match index.html background */
+  background: linear-gradient(5deg, #FF0000, #FFFFFF);
+  margin: 0;
+  overflow: hidden; /* Prevents scrolling issues */
+}
+
+body.fade-out {
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+/* Hearts background - BEHIND everything */
+#canvas-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0; 
+    pointer-events: none;
+}
+
+.slider-container{
+  width: 100%;
+  height: 100vh;
+  background: transparent;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+.slider-images{
+  display: flex;
+  align-items: center;
+  gap: 21px;
+  position: relative;
+  z-index: 2;
+}
+
+.slider-images img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.slider-img{
+  width: 110px;
+  border-radius: 6px;
+  cursor: pointer;
+  position: relative;
+  transition: 0.7s ease;
+  z-index: 3;
+}
+
+.slider-images .slider-img:first-child, .slider-images .slider-img:last-child{
+  height: 320px;
+}
+
+.slider-images .slider-img:nth-child(2), .slider-images .slider-img:nth-child(6){
+  height: 400px;
+}
+
+.slider-images .slider-img:nth-child(3), .slider-images .slider-img:nth-child(4), .slider-images .slider-img:nth-child(5){
+  height: 450px;
+}
+
+h1{
+  font-family: "Jost", sans-serif;
+  font-size: 34px;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+  color: #fff;
+  position: absolute;
+  top: 50%;
+  left: -5%;
+  transform: rotate(270deg);
+  transition: 0.7s ease;
+}
+.details{
+  position: absolute;
+  bottom: 43px;
+  left: 43px;
+}
+  .slider-img .details {
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+}
+.details .btn-group {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.details h2{
+  font-family: "Jost", sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  text-align: left;
+  line-height: 44px;
+  text-align: left;
+  color: #fff;
+  text-transform: uppercase;
+  transition: 0.7s ease;
+  display: none;
+}
+.details p{
+  font-family: "Jost", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: left;
+  line-height: 33px;
+  text-align: left;
+  color: #fff;
+  text-transform: uppercase;
+  transition: 0.7s ease;
+  display: none;
+}
+
+.slider-img.active{
+  width: 400px !important;
+  height: 450px !important;
+}
+
+.slider-img.active h1{
+   display: none;
+}
+
+.slider-img.active .details p, .slider-img.active .details h2{
+  display: block;
+}
+.gallery-btn-group {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 32px;
+  z-index: 10;
+  position: relative;
+}
+  .btn {
+  background: linear-gradient(0deg, #ff2a2a, #ffbaba);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3);
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+  /* When the user hovers over the image list, blur all images that are not hovered.
+     Target the inner <img> and .details so we avoid cases where parent hover isn't detected.
+     Removed pointer-events:none so blurred items remain interactive if needed. */
+
+  /* Hover/focus behaviour: zoom the focused image and gently shrink+blur the non-focused ones. */
+  .slider-images:hover .slider-img{
+    /* prepare containers for transform animation */
+    transition: transform 0.35s cubic-bezier(.2,.9,.2,1), opacity 0.25s ease;
+    transform-origin: center center;
+  }
+
+  /* Slightly shrink and blur non-hovered items while inside the images area */
+  .slider-images:hover .slider-img:not(:hover) {
+    transform: scale(0.96);
+  }
+  .slider-images:hover .slider-img:not(:hover) img,
+  .slider-images:hover .slider-img:not(:hover) .details {
+    filter: blur(4px) saturate(0.9);
+    opacity: 0.6;
+    transition: filter 0.25s ease, opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  /* Focused/hovered image: zoom more noticeably and bring to front */
+  .slider-img:hover,
+  .slider-img:focus,
+  .slider-img:focus-within,
+  .slider-img.touch-focus {
+    transform: scale(1.12);
+    z-index: 999; /* bring it above the blurred siblings */
+    pointer-events: auto;
+  }
+
+  /* Ensure the inner image transitions smoothly and scales from center */
+  .slider-img img {
+    display: block;
+    pointer-events: auto;
+    transform-origin: center center;
+    transition: transform 0.35s cubic-bezier(.2,.9,.2,1), filter 0.25s ease, opacity 0.25s ease;
+  }
+
+  /* Accessibility: allow keyboard users to focus images. Add tabindex="0" to the image containers in HTML
+     or wrap images in <a> so :focus works without extra markup. */
+
+  /* If you prefer a stronger or subtler blur, change the `blur(4px)` value and opacity above. */
